@@ -1,0 +1,509 @@
+==== error_examples/renamer/AlreadyDefinedFunction.da
+error[duplicate-function]: function `foo` is defined more than once in this scope
+  ┌─ error_examples/renamer/AlreadyDefinedFunction.da:4:9
+  │
+2 │     def foo
+  │         --- first defined here
+3 │         skip
+4 │     def foo
+  │         ^^^ redefined here
+
+
+==== error_examples/renamer/AlreadyDefinedLabel.da
+error[duplicate-label]: label `foo` is already used by an enclosing loop
+  ┌─ error_examples/renamer/AlreadyDefinedLabel.da:3:14
+  │
+2 │     loop foo:
+  │          --- enclosing loop labelled here
+3 │         loop foo:
+  │              ^^^
+
+
+==== error_examples/renamer/AlreadyDefinedVariable.da
+error[duplicate-variable]: `foo` is defined more than once
+  ┌─ error_examples/renamer/AlreadyDefinedVariable.da:3:9
+  │
+2 │     var foo is int
+  │         --- first defined here
+3 │     var foo is int
+  │         ^^^ redefined here
+
+
+==== error_examples/renamer/BreakUsedOutOfLoop.da
+error[break-outside-loop]: `break` outside of a loop
+  ┌─ error_examples/renamer/BreakUsedOutOfLoop.da:2:5
+  │
+2 │     break
+  │     ^^^^^
+
+
+==== error_examples/renamer/ContinueUsedOutOfLoop.da
+error[continue-outside-loop]: `continue` outside of a loop
+  ┌─ error_examples/renamer/ContinueUsedOutOfLoop.da:2:5
+  │
+2 │     continue
+  │     ^^^^^^^^
+
+
+==== error_examples/renamer/UndefinedFunction.da
+error[undefined-function]: cannot find function `bar`
+  ┌─ error_examples/renamer/UndefinedFunction.da:2:5
+  │
+2 │     bar
+  │     ^^^
+
+
+==== error_examples/renamer/UndefinedLabel.da
+error[undefined-label]: no enclosing loop is labelled `foo`
+  ┌─ error_examples/renamer/UndefinedLabel.da:2:12
+  │
+2 │     break: foo
+  │            ^^^
+
+
+==== error_examples/renamer/UndefinedVariable.da
+error[invalid-main-signature]: the main function `main` cannot take parameters or return a value
+  ┌─ error_examples/renamer/UndefinedVariable.da:1:5
+  │
+1 │ def main is int
+  │     ^^^^
+  │
+  = the program's top-level function is a procedure without parameters
+
+error[undefined-variable]: cannot find variable `foo`
+  ┌─ error_examples/renamer/UndefinedVariable.da:2:13
+  │
+2 │     return: foo + 1
+  │             ^^^
+
+
+==== error_examples/typechecker/ArrayOnAssignLhs.da
+error[assign-to-array]: cannot assign to a whole array
+  ┌─ error_examples/typechecker/ArrayOnAssignLhs.da:3:4
+  │
+3 │    s := s
+  │    ^ this has type `int[100]`
+  │
+  = assign individual elements instead
+
+
+==== error_examples/typechecker/AssignTypeMismatch.da
+error[assign-type-mismatch]: expected `int`, found `byte`
+  ┌─ error_examples/typechecker/AssignTypeMismatch.da:4:10
+  │
+4 │     i := c
+  │          ^
+  │
+  = expected because the left side has type `int`
+  = convert with `extend(...)`
+
+
+==== error_examples/typechecker/ExitInFunctionWithReturnType.da
+error[invalid-main-signature]: the main function `main` cannot take parameters or return a value
+  ┌─ error_examples/typechecker/ExitInFunctionWithReturnType.da:1:5
+  │
+1 │ def main is int
+  │     ^^^^
+  │
+  = the program's top-level function is a procedure without parameters
+
+error[exit-in-function]: `exit` in function `main`, which must return a value
+  ┌─ error_examples/typechecker/ExitInFunctionWithReturnType.da:2:5
+  │
+1 │ def main is int
+  │     ---- `main` returns `int`
+2 │     exit
+  │     ^^^^
+  │
+  = use `return: <value>`
+
+
+==== error_examples/typechecker/ExprIncompatibleTypes.da
+error[invalid-main-signature]: the main function `main` cannot take parameters or return a value
+  ┌─ error_examples/typechecker/ExprIncompatibleTypes.da:1:5
+  │
+1 │ def main is int
+  │     ^^^^
+  │
+  = the program's top-level function is a procedure without parameters
+
+error[mismatched-operands]: `+` needs operands of the same type, found `int` and `byte`
+  ┌─ error_examples/typechecker/ExprIncompatibleTypes.da:2:13
+  │
+2 │     return: 1 + 'c'
+  │             ^^^^^^^
+  │             │   │
+  │             │   `byte`
+  │             `int`
+  │
+  = convert with `extend(...)` (byte to int) or `shrink(...)` (int to byte)
+
+
+==== error_examples/typechecker/ExprProcedureCallNotAllowed.da
+error[invalid-main-signature]: the main function `main` cannot take parameters or return a value
+  ┌─ error_examples/typechecker/ExprProcedureCallNotAllowed.da:1:5
+  │
+1 │ def main is int
+  │     ^^^^
+  │
+  = the program's top-level function is a procedure without parameters
+
+error[procedure-as-value]: `foo` is a procedure and has no value
+  ┌─ error_examples/typechecker/ExprProcedureCallNotAllowed.da:4:13
+  │
+2 │     def foo
+  │         --- declared without `is <type>`
+3 │         skip
+4 │     return: foo() + 1
+  │             ^^^
+
+
+==== error_examples/typechecker/FuncCallIncompatibleArg2.da
+error[argument-type-mismatch]: expected `int`, found `byte`
+  ┌─ error_examples/typechecker/FuncCallIncompatibleArg2.da:4:10
+  │
+4 │     foo: 'x', 0
+  │          ^^^
+  │
+  = expected because parameter `a` of `foo` is `int`
+  = convert with `extend(...)`
+
+error[argument-type-mismatch]: expected `byte`, found `int`
+  ┌─ error_examples/typechecker/FuncCallIncompatibleArg2.da:4:15
+  │
+4 │     foo: 'x', 0
+  │               ^
+  │
+  = expected because parameter `b` of `foo` is `byte`
+  = convert with `shrink(...)`
+
+
+==== error_examples/typechecker/FuncCallIncompatibleArgIntPointerVsIntArray.da
+error[invalid-main-signature]: the main function `main` cannot take parameters or return a value
+  ┌─ error_examples/typechecker/FuncCallIncompatibleArgIntPointerVsIntArray.da:1:5
+  │
+1 │ def main: k as int[]
+  │     ^^^^
+  │
+  = the program's top-level function is a procedure without parameters
+
+error[argument-type-mismatch]: expected an array of type `int[10]`, found `int[]`
+  ┌─ error_examples/typechecker/FuncCallIncompatibleArgIntPointerVsIntArray.da:4:10
+  │
+2 │     def foo: s as int[10]
+  │         --- defined here
+3 │         skip
+4 │     foo: k
+  │          ^
+  │
+  = parameter `s` of `foo` is `int[10]`
+  = an array of unknown size cannot be passed where a fixed size is expected
+
+
+==== error_examples/typechecker/FuncCallIncompatibleArgIntRvalueVsIntLvalue.da
+error[ref-argument-not-lvalue]: parameter `s` of `foo` is passed by reference, so it needs a variable
+  ┌─ error_examples/typechecker/FuncCallIncompatibleArgIntRvalueVsIntLvalue.da:4:10
+  │
+2 │     def foo: s as ref int
+  │         --- defined here
+3 │         skip
+4 │     foo: 0
+  │          ^ this is a value, not a variable or array element
+
+
+==== error_examples/typechecker/FuncCallIncompatibleArgIntVsByte.da
+error[argument-type-mismatch]: expected `byte`, found `int`
+  ┌─ error_examples/typechecker/FuncCallIncompatibleArgIntVsByte.da:4:10
+  │
+4 │     foo: 0
+  │          ^
+  │
+  = expected because parameter `s` of `foo` is `byte`
+  = convert with `shrink(...)`
+
+
+==== error_examples/typechecker/FuncCallIncompatibleArgIntVsIntArray.da
+error[argument-type-mismatch]: expected an array of type `int[10]`, found `int`
+  ┌─ error_examples/typechecker/FuncCallIncompatibleArgIntVsIntArray.da:4:10
+  │
+2 │     def foo: s as int[10]
+  │         --- defined here
+3 │         skip
+4 │     foo: 0
+  │          ^
+  │
+  = parameter `s` of `foo` is `int[10]`
+
+
+==== error_examples/typechecker/FuncCallIncompatibleArgIntVsIntPointer.da
+error[argument-type-mismatch]: expected an array of type `int[]`, found `int`
+  ┌─ error_examples/typechecker/FuncCallIncompatibleArgIntVsIntPointer.da:4:10
+  │
+2 │     def foo: s as int[]
+  │         --- defined here
+3 │         skip
+4 │     foo: 0
+  │          ^
+  │
+  = parameter `s` of `foo` is `int[]`
+
+
+==== error_examples/typechecker/FuncCallWrongNumberOfParametersLess.da
+error[wrong-argument-count]: `foo` takes 1 argument but 0 were given
+  ┌─ error_examples/typechecker/FuncCallWrongNumberOfParametersLess.da:4:5
+  │
+2 │     def foo: s as int
+  │         --- defined here
+3 │         skip
+4 │     foo
+  │     ^^^ expected 1 argument
+
+
+==== error_examples/typechecker/FuncCallWrongNumberOfParametersMore.da
+error[wrong-argument-count]: `foo` takes 0 arguments but 1 was given
+  ┌─ error_examples/typechecker/FuncCallWrongNumberOfParametersMore.da:4:5
+  │
+2 │     def foo is int
+  │         --- defined here
+3 │         return: 0
+4 │     foo: 'c'
+  │     ^^^^^^^^ expected 0 arguments
+
+
+==== error_examples/typechecker/InconsistentReturnTypes.da
+error[invalid-main-signature]: the main function `main` cannot take parameters or return a value
+  ┌─ error_examples/typechecker/InconsistentReturnTypes.da:1:5
+  │
+1 │ def main is int
+  │     ^^^^
+  │
+  = the program's top-level function is a procedure without parameters
+
+error[wrong-return-type]: expected `int`, found `byte`
+  ┌─ error_examples/typechecker/InconsistentReturnTypes.da:5:17
+  │
+5 │         return: 'c'
+  │                 ^^^
+  │
+  = expected because `main` returns `int`
+  = convert with `extend(...)`
+
+
+==== error_examples/typechecker/InconsistentReturnTypesExitReturn.da
+error[invalid-main-signature]: the main function `main` cannot take parameters or return a value
+  ┌─ error_examples/typechecker/InconsistentReturnTypesExitReturn.da:1:5
+  │
+1 │ def main is int
+  │     ^^^^
+  │
+  = the program's top-level function is a procedure without parameters
+
+error[exit-in-function]: `exit` in function `main`, which must return a value
+  ┌─ error_examples/typechecker/InconsistentReturnTypesExitReturn.da:3:9
+  │
+1 │ def main is int
+  │     ---- `main` returns `int`
+2 │     if 0:
+3 │         exit
+  │         ^^^^
+  │
+  = use `return: <value>`
+
+error[wrong-return-type]: expected `int`, found `byte`
+  ┌─ error_examples/typechecker/InconsistentReturnTypesExitReturn.da:5:17
+  │
+5 │         return: 'c'
+  │                 ^^^
+  │
+  = expected because `main` returns `int`
+  = convert with `extend(...)`
+
+
+==== error_examples/typechecker/InconsistentReturnTypesReturnExit.da
+error[invalid-main-signature]: the main function `main` cannot take parameters or return a value
+  ┌─ error_examples/typechecker/InconsistentReturnTypesReturnExit.da:1:5
+  │
+1 │ def main is int
+  │     ^^^^
+  │
+  = the program's top-level function is a procedure without parameters
+
+error[wrong-return-type]: expected `int`, found `byte`
+  ┌─ error_examples/typechecker/InconsistentReturnTypesReturnExit.da:3:17
+  │
+3 │         return: 'c'
+  │                 ^^^
+  │
+  = expected because `main` returns `int`
+  = convert with `extend(...)`
+
+error[exit-in-function]: `exit` in function `main`, which must return a value
+  ┌─ error_examples/typechecker/InconsistentReturnTypesReturnExit.da:5:9
+  │
+1 │ def main is int
+  │     ---- `main` returns `int`
+  ·
+5 │         exit
+  │         ^^^^
+  │
+  = use `return: <value>`
+
+
+==== error_examples/typechecker/InconsistentReturnTypesReturns.da
+error[invalid-main-signature]: the main function `main` cannot take parameters or return a value
+  ┌─ error_examples/typechecker/InconsistentReturnTypesReturns.da:1:5
+  │
+1 │ def main is int
+  │     ^^^^
+  │
+  = the program's top-level function is a procedure without parameters
+
+error[wrong-return-type]: expected `int`, found `byte`
+  ┌─ error_examples/typechecker/InconsistentReturnTypesReturns.da:5:17
+  │
+5 │         return: 'c'
+  │                 ^^^
+  │
+  = expected because `main` returns `int`
+  = convert with `extend(...)`
+
+
+==== error_examples/typechecker/LvalueAxLhsWrongType.da
+error[invalid-main-signature]: the main function `main` cannot take parameters or return a value
+  ┌─ error_examples/typechecker/LvalueAxLhsWrongType.da:1:5
+  │
+1 │ def main is int
+  │     ^^^^
+  │
+  = the program's top-level function is a procedure without parameters
+
+error[index-non-array]: cannot index into a value of type `int`
+  ┌─ error_examples/typechecker/LvalueAxLhsWrongType.da:3:13
+  │
+3 │     return: s[0]
+  │             ^
+
+
+==== error_examples/typechecker/LvalueAxRhsNotIntegral.da
+error[invalid-main-signature]: the main function `main` cannot take parameters or return a value
+  ┌─ error_examples/typechecker/LvalueAxRhsNotIntegral.da:1:5
+  │
+1 │ def main is int
+  │     ^^^^
+  │
+  = the program's top-level function is a procedure without parameters
+
+error[invalid-index]: array index must be `int`, found `byte`
+  ┌─ error_examples/typechecker/LvalueAxRhsNotIntegral.da:4:15
+  │
+4 │     return: s[c]
+  │               ^
+  │
+  = convert a byte with `extend(...)`
+
+
+==== error_examples/typechecker/NoReturnInFunctionWithReturnType.da
+error[invalid-main-signature]: the main function `main` cannot take parameters or return a value
+  ┌─ error_examples/typechecker/NoReturnInFunctionWithReturnType.da:1:5
+  │
+1 │ def main is int
+  │     ^^^^
+  │
+  = the program's top-level function is a procedure without parameters
+
+error[missing-return]: function `main` can reach its end without returning a value
+  ┌─ error_examples/typechecker/NoReturnInFunctionWithReturnType.da:1:5
+  │
+1 │ def main is int
+  │     ^^^^ returns `int`
+  │
+  = every path through the function must end in `return: ...`
+
+
+==== error_examples/typechecker/PointerOnAssignLhs.da
+error[invalid-main-signature]: the main function `main` cannot take parameters or return a value
+  ┌─ error_examples/typechecker/PointerOnAssignLhs.da:1:5
+  │
+1 │ def main: s as int[]
+  │     ^^^^
+  │
+  = the program's top-level function is a procedure without parameters
+
+error[assign-to-array]: cannot assign to a whole array
+  ┌─ error_examples/typechecker/PointerOnAssignLhs.da:2:4
+  │
+2 │    s := s
+  │    ^ this has type `int[]`
+  │
+  = assign individual elements instead
+
+
+==== error_examples/typechecker/ReturnArrayType.da
+error[invalid-main-signature]: the main function `main` cannot take parameters or return a value
+  ┌─ error_examples/typechecker/ReturnArrayType.da:1:5
+  │
+1 │ def main is int
+  │     ^^^^
+  │
+  = the program's top-level function is a procedure without parameters
+
+error[wrong-return-type]: expected `int`, found `int[10]`
+  ┌─ error_examples/typechecker/ReturnArrayType.da:3:13
+  │
+3 │     return: s
+  │             ^
+  │
+  = expected because `main` returns `int`
+
+
+==== error_examples/typechecker/ReturnInFunctionWithNoReturnType.da
+error[return-in-procedure]: `return` with a value in `main`, which returns nothing
+  ┌─ error_examples/typechecker/ReturnInFunctionWithNoReturnType.da:2:5
+  │
+1 │ def main
+  │     ---- declared without `is <type>`
+2 │     return: 0
+  │     ^^^^^^^^^
+  │
+  = use `exit` to leave a procedure
+
+
+==== error_examples/typechecker/ReturnPointerType.da
+error[invalid-main-signature]: the main function `main` cannot take parameters or return a value
+  ┌─ error_examples/typechecker/ReturnPointerType.da:1:5
+  │
+1 │ def main: s as int[]
+  │     ^^^^
+  │
+  = the program's top-level function is a procedure without parameters
+
+error[return-in-procedure]: `return` with a value in `main`, which returns nothing
+  ┌─ error_examples/typechecker/ReturnPointerType.da:2:4
+  │
+1 │ def main: s as int[]
+  │     ---- declared without `is <type>`
+2 │    return: s 
+  │    ^^^^^^^^^
+  │
+  = use `exit` to leave a procedure
+
+
+==== error_examples/typechecker/WrongReturnType.da
+error[invalid-main-signature]: the main function `main` cannot take parameters or return a value
+  ┌─ error_examples/typechecker/WrongReturnType.da:1:5
+  │
+1 │ def main is int
+  │     ^^^^
+  │
+  = the program's top-level function is a procedure without parameters
+
+error[wrong-return-type]: expected `int`, found `byte`
+  ┌─ error_examples/typechecker/WrongReturnType.da:2:13
+  │
+2 │     return: 'c'
+  │             ^^^
+  │
+  = expected because `main` returns `int`
+  = convert with `extend(...)`
+
+
