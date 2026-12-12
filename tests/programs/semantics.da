@@ -1,0 +1,119 @@
+(* Exercises the corners of Dana's semantics that the examples don't. *)
+def main
+    var counter is int
+    var grid is int[2][3]
+    var b c is byte
+    var i j is int
+
+    # Nested functions read and write outer variables (lambda lifting).
+    def bump: by as int
+        counter := counter + by
+
+    def twice: by as int
+        bump: by
+        bump: by
+
+    # Mutual recursion goes through a forward declaration.
+    decl isOdd is byte: n as int
+    def isEven is byte: n as int
+        if n = 0: return: true
+        return: isOdd(n - 1)
+    def isOdd is byte: n as int
+        if n = 0: return: false
+        return: isEven(n - 1)
+
+    # Arrays are passed by reference, with an open first dimension.
+    def fill: g as int[][3], rows as int
+        var r k is int
+        r := 0
+        loop rows:
+            if r >= rows: break
+            k := 0
+            loop:
+                if k >= 3: break
+                g[r][k] := r * 10 + k
+                if r = 1 and k = 1: break: rows
+                k := k + 1
+            r := r + 1
+
+    def swap: x y as ref byte
+        var t is byte
+        t := x
+        x := y
+        y := t
+
+    # Short-circuit: `and` must not evaluate its right side here.
+    def loud is byte
+        writeString: "evaluated! "
+        return: true
+
+    counter := 0
+    twice: 5
+    bump: -3
+    writeString: "counter "
+    writeInteger: counter
+    writeString: "\n"
+
+    writeString: "even(10) "
+    writeByte: isEven(10)
+    writeString: ", even(7) "
+    writeByte: isEven(7)
+    writeString: "\n"
+
+    grid[1][2] := 99
+    fill: grid, 2
+    writeString: "grid "
+    i := 0
+    loop:
+        j := 0
+        loop:
+            writeInteger: grid[i][j]
+            writeChar: ' '
+            j := j + 1
+            if j < 3: continue
+            break
+        i := i + 1
+        if i = 2: break
+    writeString: "\n"
+
+    # Bytes are unsigned and wrap around; ints are signed.
+    b := '\xfa'
+    b := b + '\x0a'
+    writeString: "byte wrap "
+    writeByte: b
+    c := '\xc8'
+    if c > '\x10': writeString: ", unsigned compare"
+    writeString: ", int div "
+    writeInteger: -7 / 2
+    writeChar: ' '
+    writeInteger: -7 % 2
+    writeString: ", byte div "
+    writeByte: 'd' / '\x03'
+    writeString: "\n"
+
+    writeString: "logic "
+    writeByte: !false
+    writeByte: !'\x05'
+    writeByte: true & false
+    writeByte: true | false
+    writeByte: '\x02' & '\x03'
+    writeString: "\n"
+
+    if false and loud(): skip
+    if true or loud(): writeString: "short-circuit ok\n"
+    if not (1 > 2) and (2 <> 3 or 1 = 1): writeString: "conditions ok\n"
+
+    b := 'x'
+    c := 'y'
+    swap: b, c
+    writeChar: b
+    writeChar: c
+    writeString: "\n"
+
+    # String literals are byte arrays you can index.
+    writeChar: "hello"[1]
+    writeInteger: strlen("hello")
+    writeString: "\n"
+    writeInteger: extend('A')
+    writeChar: shrink(66)
+    writeString: "\n"
